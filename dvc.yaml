@@ -30,14 +30,14 @@ stages:
     params:
       - feature_engineering.max_features
     outs:
-      - data/interim/train_bow.csv
-      - data/interim/test_bow.csv
+      - data/interim/train_tfidf.csv
+      - data/interim/test_tfidf.csv
 
   model_building:
     cmd: python src/model/model_building.py
     deps:
       - src/model/model_building.py
-      - data/interim/train_bow.csv
+      - data/interim/train_tfidf.csv
     params:
       - model_building.n_estimators
       - model_building.learning_rate
@@ -49,6 +49,6 @@ stages:
     deps:
       - src/model/model_evaluation.py
       - model/model.pkl
-      - data/interim/test_bow.csv
+      - data/interim/test_tfidf.csv
     outs:
       - reports/metrics.json

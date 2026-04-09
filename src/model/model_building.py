@@ -37,7 +37,7 @@ def load_params(params_path: str) -> dict:
 
 def load_data(features_path: str) -> pd.DataFrame:
     """Load feature engineered training data"""
-    train_data = pd.read_csv(os.path.join(features_path, "train_bow.csv"))
+    train_data = pd.read_csv(os.path.join(features_path, "train_tfidf.csv"))
     return train_data
 
 def processed_data(train_data: pd.DataFrame):

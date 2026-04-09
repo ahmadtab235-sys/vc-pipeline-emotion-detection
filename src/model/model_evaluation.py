@@ -36,7 +36,7 @@ def load_model(model_path: str):
 
 def load_test_data(features_path: str) -> pd.DataFrame:
     """Load feature engineered test data"""
-    test_data = pd.read_csv(os.path.join(features_path, "test_bow.csv"))
+    test_data = pd.read_csv(os.path.join(features_path, "test_tfidf.csv"))
     return test_data
 
 def prepare_test_data(test_data: pd.DataFrame):

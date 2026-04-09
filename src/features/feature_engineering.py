@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 import os
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import TfidfVectorizer
 import logging
 import yaml
 
@@ -50,8 +50,8 @@ def processed_data(train_data: pd.DataFrame, test_data: pd.DataFrame):
     return x_train, y_train, x_test, y_test
 
 def feature_engineering(x_train, y_train, x_test, y_test, max_features: int):
-    """Apply Bag of Words feature engineering"""
-    vectorizer = CountVectorizer(max_features=max_features)
+    """Apply TfidfVectorizer feature engineering"""
+    vectorizer =TfidfVectorizer(max_features=max_features)
 
     x_train_bow = vectorizer.fit_transform(x_train)
     x_test_bow = vectorizer.transform(x_test)
@@ -68,8 +68,8 @@ def feature_engineering(x_train, y_train, x_test, y_test, max_features: int):
 def save_data(data_path: str, train_df: pd.DataFrame, test_df: pd.DataFrame):
     """Save engineered features into data/interim"""
     os.makedirs(data_path, exist_ok=True)
-    train_df.to_csv(os.path.join(data_path, "train_bow.csv"), index=False)
-    test_df.to_csv(os.path.join(data_path, "test_bow.csv"), index=False)
+    train_df.to_csv(os.path.join(data_path, "train_tfidf.csv"), index=False)
+    test_df.to_csv(os.path.join(data_path, "test_tfidf.csv"), index=False)
     logger.info("Feature engineered data saved successfully in data/interim/")
 
 # --- Main workflow ---
