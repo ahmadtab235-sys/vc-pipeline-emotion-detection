@@ -1,0 +1,116 @@
+schema: '2.0'
+stages:
+  data_ingestion:
+    cmd: python src/data/data_ingestion.py
+    deps:
+    - path: C:/Users/TABISH AHMAD/Documents/DataSets/tweet_emotions.csv
+      hash: md5
+      md5: 378e50a49c97277f1841a684687c2020
+      size: 3768210
+    - path: src/data/data_ingestion.py
+      hash: md5
+      md5: 5c9255dcf9171fb8da122694ba86cdbc
+      size: 2333
+    params:
+      params.yaml:
+        data_ingestion.test_size: 0.2
+    outs:
+    - path: data/raw/test.csv
+      hash: md5
+      md5: 35b06980c6e00772e6bf783ae10ab9b7
+      size: 164174
+    - path: data/raw/train.csv
+      hash: md5
+      md5: a2aa88dfae8af3dc60e6e24a09304f4e
+      size: 663799
+  data_preprocessing:
+    cmd: python src/data/data_preprocessing.py
+    deps:
+    - path: data/raw/test.csv
+      hash: md5
+      md5: 35b06980c6e00772e6bf783ae10ab9b7
+      size: 164174
+    - path: data/raw/train.csv
+      hash: md5
+      md5: a2aa88dfae8af3dc60e6e24a09304f4e
+      size: 663799
+    - path: src/data/data_preprocessing.py
+      hash: md5
+      md5: 833d3fd995f81e573b0f89ac3f4cbf53
+      size: 4027
+    outs:
+    - path: data/processed/test_processed.csv
+      hash: md5
+      md5: 50a19607276fd7ca3a6143cff1a01401
+      size: 107195
+    - path: data/processed/train_processed.csv
+      hash: md5
+      md5: 6c25fb263745e87910a83a8f3954c1fb
+      size: 430754
+  feature_engineering:
+    cmd: python src/features/feature_engineering.py
+    deps:
+    - path: data/processed/test_processed.csv
+      hash: md5
+      md5: 50a19607276fd7ca3a6143cff1a01401
+      size: 107195
+    - path: data/processed/train_processed.csv
+      hash: md5
+      md5: 6c25fb263745e87910a83a8f3954c1fb
+      size: 430754
+    - path: src/features/feature_engineering.py
+      hash: md5
+      md5: d2c1ca1ace1249238d288e5769087ec7
+      size: 3245
+    params:
+      params.yaml:
+        feature_engineering.max_features: 10
+    outs:
+    - path: data/interim/test_bow.csv
+      hash: md5
+      md5: 062676071a4ec77ebfafa94558d599ef
+      size: 47752
+    - path: data/interim/train_bow.csv
+      hash: md5
+      md5: 59f29ac47710956b40d965f9db494f17
+      size: 190904
+  model_building:
+    cmd: python src/model/model_building.py
+    deps:
+    - path: data/interim/train_bow.csv
+      hash: md5
+      md5: 59f29ac47710956b40d965f9db494f17
+      size: 190904
+    - path: src/model/model_building.py
+      hash: md5
+      md5: 7f6ae5d4a4fe64ffb33ea46086d6bb55
+      size: 2714
+    params:
+      params.yaml:
+        model_building.learning_rate: 0.1
+        model_building.n_estimators: 50
+    outs:
+    - path: model/model.pkl
+      hash: md5
+      md5: 530c0b980c9798d7717b2270ada0275a
+      size: 70356
+  model_evaluation:
+    cmd: python src/model/model_evaluation.py
+    deps:
+    - path: data/interim/test_bow.csv
+      hash: md5
+      md5: 062676071a4ec77ebfafa94558d599ef
+      size: 47752
+    - path: model/model.pkl
+      hash: md5
+      md5: 530c0b980c9798d7717b2270ada0275a
+      size: 70356
+    - path: src/model/model_evaluation.py
+      hash: md5
+      md5: 194b9a5e20beec218beb4d94cad699fd
+      size: 2796
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: 0c82ed1b75cc1fbd301b03126501fe6e
+      size: 146
