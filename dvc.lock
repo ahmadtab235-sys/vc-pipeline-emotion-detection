@@ -64,23 +64,23 @@ stages:
       size: 3245
     params:
       params.yaml:
-        feature_engineering.max_features: 10
+        feature_engineering.max_features: 50
     outs:
     - path: data/interim/test_bow.csv
       hash: md5
-      md5: 062676071a4ec77ebfafa94558d599ef
-      size: 47752
+      md5: 36e636d74b0c58ccb378f944f5eb032b
+      size: 213872
     - path: data/interim/train_bow.csv
       hash: md5
-      md5: 59f29ac47710956b40d965f9db494f17
-      size: 190904
+      md5: 22502a2e67e9a6b038b0f1c5396d8d0a
+      size: 854944
   model_building:
     cmd: python src/model/model_building.py
     deps:
     - path: data/interim/train_bow.csv
       hash: md5
-      md5: 59f29ac47710956b40d965f9db494f17
-      size: 190904
+      md5: 22502a2e67e9a6b038b0f1c5396d8d0a
+      size: 854944
     - path: src/model/model_building.py
       hash: md5
       md5: 7f6ae5d4a4fe64ffb33ea46086d6bb55
@@ -92,19 +92,19 @@ stages:
     outs:
     - path: model/model.pkl
       hash: md5
-      md5: 530c0b980c9798d7717b2270ada0275a
-      size: 70356
+      md5: f74f98e5ecc59973eb4e766b6c18f989
+      size: 71364
   model_evaluation:
     cmd: python src/model/model_evaluation.py
     deps:
     - path: data/interim/test_bow.csv
       hash: md5
-      md5: 062676071a4ec77ebfafa94558d599ef
-      size: 47752
+      md5: 36e636d74b0c58ccb378f944f5eb032b
+      size: 213872
     - path: model/model.pkl
       hash: md5
-      md5: 530c0b980c9798d7717b2270ada0275a
-      size: 70356
+      md5: f74f98e5ecc59973eb4e766b6c18f989
+      size: 71364
     - path: src/model/model_evaluation.py
       hash: md5
       md5: 194b9a5e20beec218beb4d94cad699fd
@@ -112,5 +112,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 0c82ed1b75cc1fbd301b03126501fe6e
+      md5: baad5ff04e3562e62dd151a2f711b5fe
       size: 146
